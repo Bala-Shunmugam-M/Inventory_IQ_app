@@ -1,6 +1,6 @@
 // End-to-end sync: the real web client (docs/iq-core.js) against the real Worker (backend/)
 // over an in-memory SQLite D1. Run: node tests/sync.mjs
-import assert from 'node:assert/strict';
+import assert, { checks } from './counted-assert.mjs';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import vm from 'node:vm';
@@ -231,4 +231,4 @@ const L = device('');
 assert.equal((await L.iqPush([prod(1, 'Atta', 1)], [])).mode, 'local');
 assert.equal((await L.iqPull('')).mode, 'local');
 
-console.log('sync: all checks passed');
+console.log(`sync: all checks passed (${checks()} checks)`);

@@ -1,6 +1,6 @@
 // Self-check for the shared web core. Run: node tests/check.mjs
 // Backend / AI proxy checks live in backend/test/run.mjs.
-import assert from 'node:assert/strict';
+import assert, { checks } from './counted-assert.mjs';
 import { createRequire } from 'node:module';
 
 const core = createRequire(import.meta.url)('../docs/iq-core.js');
@@ -206,4 +206,4 @@ assert.ok(worse.ssPct > 0 && worse.service <= base.service && worse.stockouts >=
 const typedName = core.iqRecompute([{ id: 1, name: '<img src=x onerror=alert(1)>Atta', supplier: '<b>S</b>', stock: 1, demand: 1 }])[0];
 assert.deepEqual([typedName.name, typedName.supplier], ['img src=x onerror=alert(1)Atta', 'bS/b']);
 
-console.log('all checks passed');
+console.log(`all checks passed (${checks()} checks)`);

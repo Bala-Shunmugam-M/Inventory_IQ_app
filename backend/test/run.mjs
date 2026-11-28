@@ -1,5 +1,5 @@
 // Backend self-check. Run: node backend/test/run.mjs   (Node 22.5+ for node:sqlite; no wrangler, no npm)
-import assert from 'node:assert/strict';
+import assert, { checks } from '../../tests/counted-assert.mjs';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker, { sanitizeBody, ALLOWED_ORIGINS } from '../src/index.js';
@@ -185,4 +185,4 @@ try {
   globalThis.fetch = realFetch;
 }
 
-console.log('backend: all checks passed');
+console.log(`backend: all checks passed (${checks()} checks)`);

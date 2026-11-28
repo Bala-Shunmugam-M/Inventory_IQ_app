@@ -1,6 +1,6 @@
 // Exercise the real UI handlers without requiring a native emulator.
 // Rendering and touch layout still need browser/device checks.
-import assert from 'node:assert/strict';
+import assert, { checks } from './counted-assert.mjs';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const core = createRequire(import.meta.url)('../docs/iq-core.js');
@@ -112,4 +112,4 @@ for (const editingId of [null, 1]) {
     assert.equal(closes, 0, 'a refused delete must keep the form open');
   }
 }
-console.log('UI workflows: all checks passed');
+console.log(`UI workflows: all checks passed (${checks()} checks)`);
