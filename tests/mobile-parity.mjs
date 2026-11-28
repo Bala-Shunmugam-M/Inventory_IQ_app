@@ -1,7 +1,7 @@
 // The React Native engine (mobile/src/lib) must give the same answers as the web core
 // (docs/iq-core.js). RN packages aren't installed here, so we strip the imports and run the
 // real mobile source against tiny stubs. Run: node tests/mobile-parity.mjs
-import assert from 'node:assert/strict';
+import assert, { checks } from './counted-assert.mjs';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
@@ -159,4 +159,4 @@ assert.ok((await P1.syncToCloud()).merged);
 assert.equal((await P1.loadProducts())[0].stock, 13, 'phone 1 after its next sync');
 assert.equal(P1.SYNC.busy || P2.SYNC.busy, false, 'sync lock released');
 
-console.log('mobile parity: all checks passed');
+console.log(`mobile parity: all checks passed (${checks()} checks)`);
