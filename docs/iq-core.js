@@ -684,7 +684,7 @@ function iqPull(code) {
 }
 
 if (typeof module !== 'undefined') module.exports = { iqMerge3: iqMerge3, iqMergeSales: iqMergeSales, iqRecordDay: iqRecordDay, iqAiClean: iqAiClean, iqAttr: iqAttr, iqCensMean: iqCensMean, iqPush: iqPush,
-  iqCompleteDay: iqCompleteDay, iqMarkOrdered: iqMarkOrdered, iqReplay: iqReplay, iqMergeSnap: iqMergeSnap, iqFresh: iqFresh, iqAdjusts: iqAdjusts, iqEvents: iqEvents, iqSaveEvents: iqSaveEvents, iqPull: iqPull, iqNeedsAction: iqNeedsAction, iqReceive: iqReceive, iqScrub: iqScrub, iqClean: iqClean, iqSafeTip: iqSafeTip, iqLogSale: iqLogSale, linReg: linReg, iqForecast: iqForecast,
+  iqCompleteDay: iqCompleteDay, iqMarkOrdered: iqMarkOrdered, iqReplay: iqReplay, iqMergeSnap: iqMergeSnap, iqFresh: iqFresh, iqAdjusts: iqAdjusts, iqEvents: iqEvents, iqSaveEvents: iqSaveEvents, iqPull: iqPull, iqNeedsAction: iqNeedsAction, iqReceive: iqReceive, iqScrub: iqScrub, iqClean: iqClean, iqSafeTip: iqSafeTip, iqLogSale: iqLogSale, linReg: linReg, iqFcNext: iqFcNext, iqForecast: iqForecast,
   IQ_PARAMS: IQ_PARAMS, iqDemand: iqDemand, iqSigma: iqSigma, iqSafetyStock: iqSafetyStock, iqROP: iqROP, iqEOQ: iqEOQ, iqRecompute: iqRecompute,
   iqCover: iqCover, iqLostUnits: iqLostUnits, iqRevAtRisk: iqRevAtRisk, iqStatus: iqStatus, iqShouldOrder: iqShouldOrder, iqOrderQty: iqOrderQty,
   iqHealth: iqHealth, iqSimulate: iqSimulate };

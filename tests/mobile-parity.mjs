@@ -159,4 +159,8 @@ assert.ok((await P1.syncToCloud()).merged);
 assert.equal((await P1.loadProducts())[0].stock, 13, 'phone 1 after its next sync');
 assert.equal(P1.SYNC.busy || P2.SYNC.busy, false, 'sync lock released');
 
+// Single-day forecast: mobile fcNext ≡ web iqFcNext (short, straight, clamped, empty)
+for (const h of [[3, 5], [10, 12, 14, 16, 18], [1, 1, 1, 1, 1, 1, 60], []])
+  assert.equal(m.fcNext(h), core.iqFcNext(h), `fcNext [${h}]`);
+
 console.log('mobile parity: all checks passed');

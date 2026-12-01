@@ -188,6 +188,12 @@ const crash = core.iqForecast({ demand: 50, history: [100, 80, 60, 40, 20, 0] })
 assert.ok(crash.forecast >= 0);
 const spike = core.iqForecast({ demand: 5, history: [1, 1, 1, 1, 1, 1, 60] });
 assert.ok(spike.forecast <= 1.5 * (66 / 7) + 1, `spike forecast ${spike.forecast}`);
+// iqFcNext (exported): 0.6 × trend + 0.4 × 7-day mean, trend clamped to ±50% of the mean
+assert.equal(typeof core.iqFcNext, 'function');
+near(core.iqFcNext([10, 12, 14, 16, 18]), 17.6, 1e-9, 'straight line: 0.6 × 20 + 0.4 × 14');
+near(core.iqFcNext([1, 1, 1, 1, 1, 1, 60]), 12.257142857142857, 1e-9, 'spike: trend clamped to 1.5 × mean');
+assert.equal(core.iqFcNext([3, 5]), 4, 'under 4 days → plain mean');
+assert.equal(core.iqFcNext([10, 12, 14, 16, 18]), core.iqFcNext([10, 12, 14, 16, 18]), 'deterministic');
 
 // Health: shared by both pages; sub-scores bounded; plan uses order-up-to quantities
 const h = core.iqHealth(cat);
